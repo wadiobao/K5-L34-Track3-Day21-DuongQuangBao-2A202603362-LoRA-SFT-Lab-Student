@@ -3,7 +3,7 @@
 Nhóm: cá nhân · Máy: Google Colab T4 · Adapter: live do người học train trên Colab
 Đường: LogiX · Model: `Qwen/Qwen3-0.6B`
 Repo: `wadiobao/K5-L34-Track3-Day21-DuongQuangBao-2A202603362-LoRA-SFT-Lab-Student` · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter: [Google Drive](https://drive.google.com/drive/folders/16NSq7K5UnD6ITxXE4PLDZ0ee_ex-gD-F) · Link GGUF: chưa có trong thư mục Drive đã kiểm tra · Công cụ AI đã dùng: trợ lý AI Copilot
+Link adapter: [Google Drive](https://drive.google.com/drive/folders/16NSq7K5UnD6ITxXE4PLDZ0ee_ex-gD-F) · Link GGUF: [n21-Q4_K_M.gguf](https://drive.google.com/file/d/1TAykP4EZuPk_sv-1r-R2onSskFuA2mz-/view?usp=sharing) · Công cụ AI đã dùng: trợ lý AI Copilot
 
 ## 1 · Mask audit
 
@@ -36,8 +36,8 @@ Trên 30 task dev được đo, adapted vượt base few-shot ở contract tool:
 | `n21-Q8_0.gguf` | 639.4 | 1.0000 |
 | `n21-Q4_K_M.gguf` | 396.7 | 0.8333 |
 
-Kết quả export xác nhận các bản GGUF được chạy trên cùng task IDs và chat template có trong GGUF. Trên slice này, F16 và Q8_0 không giảm pass^k so với HF; Q4_K_M giảm từ 0.9667 xuống 0.8333. Thư mục Drive ở trên hiện chứa adapter nhưng không có file GGUF; cần tải GGUF lên Drive và thêm link nếu còn muốn cung cấp artifact đó.
+Kết quả export xác nhận các bản GGUF được chạy trên cùng task IDs và chat template có trong GGUF. Trên slice này, F16 và Q8_0 không giảm pass^k so với HF; Q4_K_M giảm từ 0.9667 xuống 0.8333. File Q4_K_M được chia sẻ riêng tại link GGUF ở đầu báo cáo.
 
 ## 5 · Điều chúng tôi chưa chắc
 
-CP3/CP4 dùng 30 task mỗi contract, `k=3`; kết quả có thể thay đổi theo task slice, seed và sampling. Kết quả round-trip chỉ đánh giá slice 30 task, không khẳng định tương tự trên toàn bộ dev set. GGUF được đánh giá nhưng chưa được lưu trong thư mục Drive đã chia sẻ.
+CP3/CP4 dùng 30 task mỗi contract, `k=3`; kết quả có thể thay đổi theo task slice, seed và sampling. Kết quả round-trip chỉ đánh giá slice 30 task, không khẳng định tương tự trên toàn bộ dev set.
