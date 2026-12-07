@@ -1,9 +1,9 @@
 # LAB 21 · Báo cáo
 
-Nhóm: cá nhân · Máy: Google Colab (loại GPU chưa được ghi trong metadata đã đồng bộ) · Adapter: live do người học train trên Colab
+Nhóm: cá nhân · Máy: Google Colab T4 · Adapter: live do người học train trên Colab
 Đường: LogiX · Model: `Qwen/Qwen3-0.6B`
 Repo: `wadiobao/K5-L34-Track3-Day21-DuongQuangBao-2A202603362-LoRA-SFT-Lab-Student` · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: chưa được ghi; cần bổ sung link Drive/Hugging Face · Công cụ AI đã dùng: trợ lý AI Copilot
+Link adapter: [Google Drive](https://drive.google.com/drive/folders/16NSq7K5UnD6ITxXE4PLDZ0ee_ex-gD-F) · Link GGUF: chưa có trong thư mục Drive đã kiểm tra · Công cụ AI đã dùng: trợ lý AI Copilot
 
 ## 1 · Mask audit
 
@@ -11,7 +11,7 @@ Với mẫu `A-0002`, decision 3/4, chế độ `decision` chỉ tính loss trê
 
 ## 2 · Train
 
-Đã train adapter trên Colab theo xác nhận của người học. Cấu hình script mặc định là LoRA `r=16`, `α=32`, `all-linear`, learning rate `2e-4`, 1 epoch; `train_meta.json` chưa có trong dữ liệu đã đồng bộ nên chưa xác nhận được số row và thời gian train. Loss phản ánh độ khớp trên dữ liệu train, không chứng minh model giải đúng task; kết luận dựa trên đánh giá dev ở CP3.
+Đã train adapter trên Colab T4 với LoRA `r=16`, `α=32`, `all-linear`, learning rate `2e-4`, 1 epoch. Dataset sau lọc và khử trùng tạo 1,040 decision rows; thời gian train là 682.5 giây (11.4 phút), supervised share 3.08%. Loss phản ánh độ khớp trên dữ liệu train, không chứng minh model giải đúng task; kết luận dựa trên đánh giá dev ở CP3.
 
 ## 3 · Base vs adapted trên cùng dev task IDs (`k = 3`)
 
@@ -36,8 +36,8 @@ Trên 30 task dev được đo, adapted vượt base few-shot ở contract tool:
 | `n21-Q8_0.gguf` | 639.4 | 1.0000 |
 | `n21-Q4_K_M.gguf` | 396.7 | 0.8333 |
 
-Kết quả export xác nhận các bản GGUF được chạy trên cùng task IDs và chat template có trong GGUF. Trên slice này, F16 và Q8_0 không giảm pass^k so với HF; Q4_K_M giảm từ 0.9667 xuống 0.8333. Cần bổ sung link tải các file adapter/GGUF.
+Kết quả export xác nhận các bản GGUF được chạy trên cùng task IDs và chat template có trong GGUF. Trên slice này, F16 và Q8_0 không giảm pass^k so với HF; Q4_K_M giảm từ 0.9667 xuống 0.8333. Thư mục Drive ở trên hiện chứa adapter nhưng không có file GGUF; cần tải GGUF lên Drive và thêm link nếu còn muốn cung cấp artifact đó.
 
 ## 5 · Điều chúng tôi chưa chắc
 
-CP3/CP4 dùng 30 task mỗi contract, `k=3`; kết quả có thể thay đổi theo task slice, seed và sampling. Chưa đồng bộ metadata training nên số row, thời gian train và thông tin GPU chưa được xác nhận. Kết quả round-trip chỉ đánh giá slice 30 task, không khẳng định tương tự trên toàn bộ dev set.
+CP3/CP4 dùng 30 task mỗi contract, `k=3`; kết quả có thể thay đổi theo task slice, seed và sampling. Kết quả round-trip chỉ đánh giá slice 30 task, không khẳng định tương tự trên toàn bộ dev set. GGUF được đánh giá nhưng chưa được lưu trong thư mục Drive đã chia sẻ.
